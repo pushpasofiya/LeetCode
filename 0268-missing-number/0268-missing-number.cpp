@@ -1,13 +1,18 @@
 class Solution {
 public:
     int missingNumber(vector<int>& nums) {
-        int res=0;
-        for(int i=0;i<nums.size();i++)
+        int maxi=*max_element(nums.begin(),nums.end());
+        for(int i=0;i<=maxi+1;i++)
         {
-            res^=i;
-            res^=nums[i];
+            if(find(nums.begin(),nums.end(),i)!=nums.end())
+            {
+                continue;
+            }
+            else
+            {
+                return i;
+            }
         }
-        res^=nums.size();
-        return res;
+        return 0;
     }
 };

@@ -1,33 +1,27 @@
 class Solution {
 public:
     void moveZeroes(vector<int>& nums) {
-        vector<int>temp=nums;
-        int len=nums.size();
-        int pos=0;
-        int count=0;
-        while(pos!=len)
+        int ind=0;
+        int zeros=0;
+        for(int i=0;i<nums.size();i++)
         {
-            if(nums[pos]==0)
+            if(nums[i]==0)
             {
-                count++;
-            }
-            pos++;
-        }
-        int val=len-count;
-        int p=0;
-        for(int i=0;i<len;i++)
-        {
-            if(temp[i]!=0)
-            {
-                nums[p]=temp[i];
-                p++;
+                zeros++;
             }
         }
-        for(int i=val;i<len;i++)
+        for(int i=0;i<nums.size();i++)
         {
-            nums[i]=0;
+            if(nums[i]!=0)
+            {
+                nums[ind]=nums[i];
+                ind++;
+            }
         }
-
-
+        while(zeros--)
+        {
+            nums[ind]=0;
+            ind++;
+        }
     }
 };

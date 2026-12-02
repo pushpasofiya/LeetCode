@@ -1,43 +1,25 @@
 class Solution {
 public:
     vector<int> productExceptSelf(vector<int>& nums) {
-        long long int prod=1;
-        int z_c=0;
-        for(int num:nums)
+        int n=nums.size();
+        vector<int>pref(n);
+        pref[0]=1;
+        for(int i=1;i<n;i++)
         {
-            if(num!=0)
-            {
-              prod*=num;
-            }
-            else
-            {
-                z_c++;
-            }
+           pref[i]=pref[i-1]*nums[i-1];
         }
-        for(int i=0;i<nums.size();i++)
-         { 
-            if(z_c==0)
-            {
-           {
-              nums[i]=prod/nums[i];
-           }
-            }
-            else if(z_c==1)
-            {
-                if(nums[i]!=0)
-                {
-                    nums[i]=0;
-                }
-                else
-                {
-                    nums[i]=prod;
-                }
-            }
-            else 
-            {
-                nums[i]=0;
-            }
-          
+        vector<int>suff(n);
+        suff[0]=1;
+        int ind=1;
+        for(int i=n-1;i>=1;i--)
+        {
+           suff[ind]=suff[ind-1]*nums[i];
+           ind++;
+        }
+        reverse(suff.begin(),suff.end());
+        for(int i=0;i<n;i++)
+        {
+            nums[i]=pref[i]*suff[i];
         }
         return nums;
     }
